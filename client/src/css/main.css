@@ -1,0 +1,272 @@
+.appContainer,
+body {
+  font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+:root {
+  --bg-main: linear-gradient(135deg, #f4ead8 0%, #e8d8bf 55%, #d8c2a5 100%);
+  --panel-glass: rgba(255, 255, 255, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.8);
+  --accent-a: #8b5e3b;
+  --accent-b: #b08968;
+  --accent-c: #6f4e37;
+  --ink: #3b2b20;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  background-attachment: fixed;
+}
+
+.appContainer {
+  display: grid;
+  grid-template-columns: 165px 1fr 250px;
+  grid-template-rows: 52px 1fr;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at 20% 12%, #f8f2e8 0%, #efe3d2 46%, #e3cfb6 100%);
+}
+
+.toolbar {
+  grid-column: 1 / 4;
+  grid-row: 1 / 2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 8px 8px 8px 6px;
+  background: linear-gradient(90deg, #8b5e3b 0%, #a57b55 45%, #c8a27f 100%);
+  box-shadow: 0 10px 26px rgba(70, 42, 23, 0.22);
+}
+
+.toolbarContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbarContent .MuiButton-containedPrimary {
+  background: linear-gradient(120deg, #5a3e2c 0%, #7c5a40 100%);
+  color: #fefefe;
+  border-radius: 999px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toolbarContent .MuiButton-containedPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.leftRail {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  border-right: 1px solid var(--panel-border);
+  overflow: hidden;
+  background: linear-gradient(180deg, #e8d6bf 0%, #dcc3a4 52%, #d2b28f 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarPanel {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 8px;
+  background: var(--panel-glass);
+  backdrop-filter: blur(6px);
+}
+
+.sidebarList {
+  padding: 0 !important;
+}
+
+.sidebarList .MuiListItem-root {
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+
+.sidebarList .MuiListItem-button:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.sidebarSearch {
+  margin-top: 2px;
+  display: grid;
+  gap: 8px;
+}
+
+.sidebarSearch .MuiButton-containedPrimary {
+  background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+  color: #ffffff;
+}
+
+.mailboxList {
+  padding: 10px 8px;
+  overflow: auto;
+  flex: 1;
+  background: linear-gradient(180deg, rgba(245, 233, 215, 0.65) 0%, rgba(224, 203, 176, 0.6) 100%);
+}
+
+.mailboxListInner {
+  padding-top: 0 !important;
+}
+
+.mailboxChip {
+  width: 132px;
+  height: 30px !important;
+  margin-bottom: 10px !important;
+  border-radius: 999px !important;
+  transition: transform 0.15s ease, box-shadow 0.2s ease !important;
+  box-shadow: 0 4px 10px rgba(61, 40, 24, 0.22);
+}
+
+.mailboxChip.MuiChip-colorPrimary {
+  background: linear-gradient(90deg, #a98866 0%, #bf9a77 100%) !important;
+}
+
+.mailboxChip.MuiChip-colorSecondary {
+  background: linear-gradient(90deg, #6f4e37 0%, #8b5e3b 100%) !important;
+}
+
+.mailboxChip.actionChip {
+  width: 132px;
+}
+
+.mailboxChip.actionChipDisabled {
+  opacity: 0.55;
+}
+
+.mailboxChip:hover {
+  transform: translateY(-1px);
+}
+
+.mailboxChip .MuiChip-label {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.centerArea {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  display: grid;
+  grid-template-rows: 200px 1fr;
+  background: rgba(250, 244, 235, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.messageList {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  grid-row: 1 / 2;
+  overflow: auto;
+  background: linear-gradient(180deg, #f3eadf 0%, #ede1d2 100%);
+}
+
+.centerViews {
+  grid-row: 2 / 3;
+  padding: 12px;
+  overflow: auto;
+  background: linear-gradient(180deg, #fbf5eb 0%, #f2e7d8 100%);
+}
+
+.contactList {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+  border-left: 1px solid var(--panel-border);
+  padding: 10px;
+  overflow: auto;
+  background: linear-gradient(180deg, #eadcc8 0%, #e0cbb0 100%);
+  backdrop-filter: blur(4px);
+}
+
+.messageInfoField {
+  color: #3a2c23 !important;
+}
+
+.welcomeCard {
+  position: relative;
+  margin-top: 28%;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.welcomeBadge {
+  display: none;
+}
+
+.welcomeCard h1 {
+  margin: 0;
+  color: #5d3f2a;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-shadow: 0 8px 18px rgba(123, 89, 61, 0.25);
+}
+
+.welcomeCard p {
+  margin-top: 8px;
+  color: #6b4f3b;
+  font-size: 14px;
+}
+
+.messageList .MuiTableCell-head {
+  background: linear-gradient(90deg, #ead7c0 0%, #dbc1a2 100%);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.messageList .MuiTableRow-root:hover {
+  background: rgba(208, 177, 143, 0.3);
+  cursor: pointer;
+}
+
+.contactList .MuiListItem-root {
+  margin-bottom: 4px;
+  border-radius: 10px;
+}
+
+.contactList .MuiListItem-button:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.contactActionButton.MuiButton-containedPrimary {
+  background: linear-gradient(90deg, #6f4e37 0%, #8b5e3b 100%) !important;
+  color: #fff6ea !important;
+}
+
+.contactActionButton.MuiButton-containedPrimary:hover {
+  background: linear-gradient(90deg, #5f4330 0%, #7a5335 100%) !important;
+}
+
+/* Small screens: prioritize center content, stack lists */
+@media (max-width: 980px) {
+  .appContainer {
+    grid-template-columns: 1fr;
+    grid-template-rows: 50px auto auto auto;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .toolbar {
+    grid-column: 1 / 2;
+  }
+
+  .leftRail {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .centerArea {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+  }
+
+  .contactList {
+    grid-column: 1 / 2;
+    grid-row: 4 / 5;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.8);
+  }
+}

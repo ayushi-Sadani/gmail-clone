@@ -1,0 +1,18 @@
+Environment used to test
+- Operating system: macOS 26.2 (Build 25C56)
+- Computer architecture: arm64
+- Runtime tools: Node.js v25.5.0, npm 11.8.0
+
+How I would test the code
+1. Start backend on port 3000 (`cd server && PORT=3000 npm run dev`).
+2. Start frontend on port 8080 (`cd client && npx webpack-dev-server --mode development --port 8080`).
+3. Open `http://localhost:8080` and verify core flows:
+   - Mailboxes load successfully.
+   - Opening a mailbox shows messages.
+   - Reading, searching, sending, and deleting messages work.
+   - Contacts list/add/edit/delete works.
+4. Check browser DevTools Network tab for API calls, status codes, and payload correctness.
+5. Test basic error behavior by stopping the server and confirming the UI handles failures gracefully.
+
+How AJAX helps this web application
+AJAX lets the frontend request data from the backend asynchronously (for example `/mailboxes`, `/messages`, and `/contacts`) without a full page reload. This makes the app feel faster and more interactive, because mailbox/message/contact views can update dynamically while the user stays on the same page.
